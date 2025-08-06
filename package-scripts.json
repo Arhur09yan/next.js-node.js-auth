@@ -1,0 +1,24 @@
+{
+  "scripts": {
+    "setup": {
+      "description": "Complete project setup with Yarn",
+      "script": "yarn install && yarn db:init"
+    },
+    "dev": {
+      "description": "Start both frontend and backend",
+      "script": "concurrently \"yarn frontend\" \"yarn backend\""
+    },
+    "frontend": {
+      "description": "Start Next.js frontend on port 3000",
+      "script": "next dev"
+    },
+    "backend": {
+      "description": "Start Node.js backend on port 3001",
+      "script": "nodemon server/index.js"
+    },
+    "database": {
+      "init": "node server/init-db.js",
+      "reset": "node server/reset-db.js"
+    }
+  }
+}
